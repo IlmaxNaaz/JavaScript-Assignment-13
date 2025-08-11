@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Number Generator</title>
+    <style>
+        table, td, th{
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
+    <script>
+        function is_prime(num){
+            if(num == 1){
+                return false;
+            }
+            for(a=2; a<num; a++){
+                if(num%a == 0){
+                    return false;
+                }
+            }
+            return true;
+        }
+        function generate_prime(){
+            var start, end, prime="";
+            start = parseInt(document.getElementById("t1").value);
+            end = parseInt(document.getElementById("t2").value);
+            for(b=start; b<=end; b++){
+                if(is_prime(b) == true){
+                    prime = prime + b.toString()+" ";
+                }
+            }
+            document.getElementById("ans").innerHTML = prime.substring(0, prime.length-1);
+        }
+    </script>
+</head>
+<body>
+    <h1>Prime Number Generator</h1>
+    <form name="frm">
+        <table>
+            <tr>
+                <td>Start</td>
+                <td><input type="number" id="t1" min="1" max="1000"></td>
+            </tr>
+            <tr>
+                <td>End</td>
+                <td><input type="number" id="t2" min="1" max="10000"></td>
+            </tr>
+            <tr>
+                <td>Prime Number</td>
+                <td><textarea rows="4" cols="30" id="ans"></textarea></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="button" value="Generate" onclick="generate_prime()"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
